@@ -30,7 +30,7 @@ ORDER.forEach(cat=>{menu.innerHTML+=`<h2>${cat}</h2>`;
  ITEMS.forEach((it,i)=>{if(it[0]===cat)menu.innerHTML+=`<div class="item">${PHOTOS[it[1]]?`<img class="thumb" src="${PHOTOS[it[1]]}" onclick="big.src=this.src;overlay.style.display='flex'">`:''}<div><b>${it[1]}</b><div class="desc">${it[3]}</div><div class="price">${fmt(it[2])}</div></div><div class="qty"><button onclick="add(${i},-1)">−</button> <span id="q${i}">0</span> <button onclick="add(${i},1)">+</button></div></div>`});
  if(cat==="Lanches")menu.innerHTML+=extraHTML("Adicional lanche: ","Adicionais de lanche","Cobrados à parte, valor em cada um.");
  if(cat==="Açaí"){menu.innerHTML+=`<h2>Complementos do açaí 500ml</h2><p class="desc">Escolha de 1 a 5 complementos. Não são cobrados, já estão incluídos no preço do açaí.</p><div id="acai"></div>`;
-  menu.innerHTML+=extraHTML("Adicional açaí: ","Adicionais do açaí","Cobrados à parte, até 6 adicionais, valor em cada um.")}
+  menu.innerHTML+=extraHTML("Adicional açaí: ","Adicionais do açaí 500ml","Cobrados à parte, até 6 adicionais, valor em cada um.")}
 });
 ACOMP.forEach(a=>{acai.innerHTML+=`<label><input type="checkbox" class="acomp" value="${a}" onchange="limitAcomp(this)"> ${a} — incluído</label>`});
 function chE(i,d){const isAcai=ADIC[i][0].startsWith("Adicional açaí");let sum=0;ADIC.forEach((a,j)=>{if(a[0].startsWith("Adicional açaí"))sum+=eq[j]});if(isAcai&&d>0&&sum>=6)return alert("São até 6 adicionais do açaí.");eq[i]=Math.max(0,eq[i]+d);document.getElementById("e"+i).textContent=eq[i];render()}
